@@ -163,7 +163,9 @@ public class IdentidadService implements IdentidadUseCase {
     public Object solicitar(Map<String, Object> d) {
         String ruc = req(d, "ruc");
         if (!ruc.matches("[0-9]{11}")) throw Problema.invalido("RUC de 11 dígitos requerido");
-        long e = db.insertar("empresa.crear", m("ruc", ruc, "nombre", req(d, "razonSocial"), "correo", req(d, "correoEmpresa"), "tipo", opcion(d, "tipoEmpresa", "EDUCACION", "COMERCIO", "INDUSTRIA", "SERVICIOS", "SALUD", "TECNOLOGIA", "SECTOR_PUBLICO", "OTRO")));
+        String correoEmpresa = req(d, "correoEmpresa").toLowerCase(Locale.ROOT);
+        if (!correoEmpresa.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) throw Problema.invalido("Correo empresarial inválido");
+        long e = db.insertar("empresa.crear", m("ruc", ruc, "nombre", req(d, "razonSocial"), "correo", correoEmpresa, "tipo", opcion(d, "tipoEmpresa", "EDUCACION", "COMERCIO", "INDUSTRIA", "SERVICIOS", "SALUD", "TECNOLOGIA", "SECTOR_PUBLICO", "OTRO")));
         long u = crearUsuario(d);
         db.insertar("afiliacion.crear", m("empresa", e, "usuario", u, "rol", "ADMIN_EMPRESARIAL", "estado", "PENDIENTE"));
         long id = db.insertar("solicitud.crear", m("empresa", e, "usuario", u));
