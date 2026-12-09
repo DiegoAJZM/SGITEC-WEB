@@ -1,0 +1,217 @@
+name: sgitec
+services:
+  postgres:
+    image: postgres:17
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+      IDENTIDAD_PASSWORD: ${IDENTIDAD_PASSWORD}
+      INVENTARIO_PASSWORD: ${INVENTARIO_PASSWORD}
+      INCIDENCIAS_PASSWORD: ${INCIDENCIAS_PASSWORD}
+      ATENCIONES_PASSWORD: ${ATENCIONES_PASSWORD}
+      CARGAR_DEMO: ${CARGAR_DEMO:-true}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d postgres && psql -U $$POSTGRES_USER -d sgitec_atenciones -tAc 'SELECT 1 FROM tipo_mantenimiento LIMIT 1' | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [sgitec-network]
+  ms-identidad:
+    build:
+      context: .
+      dockerfile: modulos/ms-identidad/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8081
+      WHATSAPP_ENABLED: "${WHATSAPP_ENABLED:-false}"
+      WHATSAPP_TOKEN: "${WHATSAPP_TOKEN:-}"
+      WHATSAPP_PHONE_ID: "${WHATSAPP_PHONE_ID:-}"
+      WHATSAPP_GRAPH_VERSION: "${WHATSAPP_GRAPH_VERSION:-v23.0}"
+      WHATSAPP_TEMPLATE: "${WHATSAPP_TEMPLATE:-sgitec_estado_incidencia}"
+      WHATSAPP_LANGUAGE: "${WHATSAPP_LANGUAGE:-es}"
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      DB_URL: jdbc:postgresql://postgres:5432/sgitec_identidad
+      DB_USER: sgitec_identidad
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      DB_PASSWORD: ${IDENTIDAD_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      IDENTIDAD_URL: http://ms-identidad:8081
+      INVENTARIO_URL: http://ms-inventario:8082
+      INCIDENCIAS_URL: http://ms-incidencias:8083
+      ATENCIONES_URL: http://ms-atenciones:8084
+      IA_URL: http://ms-ia:8085
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+  ms-inventario:
+    build:
+      context: .
+      dockerfile: modulos/ms-inventario/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8082
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      DB_URL: jdbc:postgresql://postgres:5432/sgitec_inventario
+      DB_USER: sgitec_inventario
+      DB_PASSWORD: ${INVENTARIO_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      IDENTIDAD_URL: http://ms-identidad:8081
+      INVENTARIO_URL: http://ms-inventario:8082
+      INCIDENCIAS_URL: http://ms-incidencias:8083
+      ATENCIONES_URL: http://ms-atenciones:8084
+      IA_URL: http://ms-ia:8085
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+  ms-incidencias:
+    build:
+      context: .
+      dockerfile: modulos/ms-incidencias/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8083
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      DB_URL: jdbc:postgresql://postgres:5432/sgitec_incidencias
+      DB_USER: sgitec_incidencias
+      DB_PASSWORD: ${INCIDENCIAS_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      IDENTIDAD_URL: http://ms-identidad:8081
+      INVENTARIO_URL: http://ms-inventario:8082
+      INCIDENCIAS_URL: http://ms-incidencias:8083
+      ATENCIONES_URL: http://ms-atenciones:8084
+      IA_URL: http://ms-ia:8085
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8083/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+  ms-atenciones:
+    build:
+      context: .
+      dockerfile: modulos/ms-atenciones/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8084
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      DB_URL: jdbc:postgresql://postgres:5432/sgitec_atenciones
+      DB_USER: sgitec_atenciones
+      DB_PASSWORD: ${ATENCIONES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      IDENTIDAD_URL: http://ms-identidad:8081
+      INVENTARIO_URL: http://ms-inventario:8082
+      INCIDENCIAS_URL: http://ms-incidencias:8083
+      ATENCIONES_URL: http://ms-atenciones:8084
+      IA_URL: http://ms-ia:8085
+      EVIDENCIAS_PATH: /app/archivos_privados
+    volumes:
+      - evidencias:/app/archivos_privados
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8084/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [sgitec-network]
+  ms-ia:
+    build:
+      context: .
+      dockerfile: modulos/ms-ia/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8085
+      INTERNAL_SECRET: ${INTERNAL_SECRET}
+      IA_ENABLED: "${IA_ENABLED:-false}"
+      IA_PROVIDERS: "${IA_PROVIDERS:-ollama,openai,gemini}"
+      OLLAMA_URL: "${OLLAMA_URL:-http://ollama:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-llama3.2}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o-mini}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8085/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+  api-gateway:
+    build:
+      context: .
+      dockerfile: modulos/api-gateway/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      JWT_SECRET: ${JWT_SECRET}
+      IDENTIDAD_URL: http://ms-identidad:8081
+      INVENTARIO_URL: http://ms-inventario:8082
+      INCIDENCIAS_URL: http://ms-incidencias:8083
+      ATENCIONES_URL: http://ms-atenciones:8084
+      IA_URL: http://ms-ia:8085
+      FRONTEND_URL: http://frontend:8090
+    ports:
+      - "${PUBLIC_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+  frontend:
+    build:
+      context: .
+      dockerfile: modulos/frontend/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8090
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8090/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [sgitec-network]
+networks:
+  sgitec-network:
+    driver: bridge
+volumes:
+  postgres_data:
+  evidencias:
+  ollama_data:

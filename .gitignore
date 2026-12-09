@@ -1,0 +1,7 @@
+.env
+**/target/
+**/archivos_privados/
+*.log
+.idea/
+
+CREDENCIALES_DEMO.txt

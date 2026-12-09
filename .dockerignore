@@ -1,0 +1,6 @@
+.git
+.env
+**/target
+**/archivos_privados
+
+CREDENCIALES_DEMO.txt

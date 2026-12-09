@@ -1,0 +1,205 @@
+:root{--blue:#0756b4;--blue2:#043a85;--navy:#10263f;--bg:#f3f7fc;--text:#23334a;--muted:#72839a;--line:#e0e8f2;--radius:14px;--shadow:0 12px 32px rgba(12,45,81,.045)}
+*{box-sizing:border-box}html{font-family:'Segoe UI',sans-serif;color:var(--text);font-size:14px}body{margin:0;background:var(--bg);line-height:1.5}a{color:#1260b2;text-decoration:none}a:hover{color:#003c87}h1,h2,h3,p{margin-top:0}h1{font-size:28px;line-height:1.25;letter-spacing:-.8px;margin-bottom:8px;color:var(--navy)}h2{font-size:18px;letter-spacing:-.35px;margin-bottom:12px}h3{font-size:15px;margin:15px 0 10px}.muted{color:var(--muted)}.eyebrow{letter-spacing:1.6px;color:#2272cf;font-size:10px;font-weight:800;margin-bottom:8px}.app-shell{min-height:100vh;display:flex}.sidebar{width:248px;flex:0 0 248px;min-height:100vh;background:#09294d;color:#b5cae3;display:flex;flex-direction:column;padding:22px 14px 14px;position:sticky;top:0;height:100vh;z-index:3}.brand{display:flex;align-items:center;gap:10px;color:white;padding:6px 10px 20px;margin-bottom:18px;border-bottom:1px solid #254567}.brand:hover{color:white}.brand img{width:40px;height:40px;object-fit:contain}.brand span{display:flex;flex-direction:column}.brand b{font-size:21px;letter-spacing:1.2px}.brand small{font-size:10px;opacity:.78;letter-spacing:.3px}.aside-label{font-size:10px;font-weight:700;letter-spacing:1.9px;color:#708daf;padding:12px 14px}.nav-links{display:flex;flex-direction:column;gap:5px}.nav-links a{color:#c6d8e8;border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;transition:.15s}.nav-links a:hover{color:white;background:#16416e}.nav-ico{display:inline-flex;justify-content:center;width:18px;font-size:19px;color:#8bb4e6}.sidebar-bottom{display:flex;align-items:center;gap:11px;margin-top:auto;padding:18px 8px 5px;border-top:1px solid #254567}.circle-avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;color:white;background:linear-gradient(135deg,#3e98f6,#0e62bf);font-weight:800}.sidebar-user{min-width:0;display:flex;flex-direction:column}.sidebar-user strong{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sidebar-user small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.main{flex:1;min-width:0}.topbar{height:67px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 36px;gap:20px}.breadcrumbs{display:flex;gap:10px;align-items:center;color:#8291a7;font-size:12px;min-width:0}.breadcrumbs strong{color:#314b6a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sep{color:#c7d0da}.top-actions{display:flex;gap:18px;align-items:center}.top-actions form{margin:0}.link-profile{font-size:12px;font-weight:700}.content{max-width:1450px;padding:34px 40px 60px;margin:0 auto}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.page-heading p.muted{margin-bottom:0}.heading-badge{border:1px solid #cbe0f5;background:#ebf5ff;color:#155aa5;font-size:11px;padding:9px 13px;border-radius:30px;letter-spacing:.3px;font-weight:750}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat-card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;min-height:142px}.stat-card small{font-weight:600;color:#71849b}.stat-card strong{font-size:35px;font-weight:800;line-height:1.3;color:#1165be}.stat-card span{font-size:11px;color:#93a2b3}.panel-card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:24px;margin-bottom:20px;min-width:0}.panel-card>h2{color:#15334f}.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px;margin-top:20px}.quick-link{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:4px;font-size:25px;color:#1d6dc2;transition:.2s}.quick-link:hover{background:#f2f8ff;transform:translateY(-2px)}.quick-link strong{font-size:14px;color:#234360}.quick-link small{font-size:11px;color:#8294aa}.table-wrap{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;padding:13px 11px;background:#f6f9fd;font-size:11px;color:#74839b;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}td{padding:13px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle}tr:last-child td{border-bottom:0}.truncate-col{max-width:310px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty{text-align:center;padding:32px;color:#8a9aab}.pill{display:inline-flex;padding:5px 10px;border-radius:20px;background:#eaf3ff;color:#2166ab;font-size:11px;font-weight:650;white-space:nowrap}.action-cell{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.action-cell form{display:inline-flex;align-items:center;gap:7px}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;padding:12px 17px;white-space:nowrap;min-height:39px;transition:all .15s}.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b7dbff;outline-offset:2px}.btn:hover{filter:brightness(.95)}.btn-primary{background:#1268c5;color:#fff}.btn-primary:hover{color:white;background:#005ab4}.btn-light{background:#f1f5fa;color:#24496c;border-color:#e0eaf4}.btn-outline{background:#fff;border-color:#c7d9ec;color:#1b63ae}.btn-danger{background:#fff2f2;color:#ad2424;border-color:#ffd3d3}.btn-small{font-size:11px;padding:8px 12px;min-height:32px}.btn-block{width:100%}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:16px}.filter-inline{display:flex;gap:8px}form label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#3e5571;font-weight:700;margin:0 0 15px}label input,label select,label textarea,.filter-inline select,.assign-row select,.inline-input{font:inherit;color:#213a54;display:block;width:100%;padding:11px 12px;min-height:40px;border-radius:9px;background:#fff;border:1px solid #cfdeeb;outline:none;font-weight:400}label textarea{resize:vertical;min-height:82px}.field-tip{font-size:10px;color:#7b8ca0;font-weight:400}.checkbox-line{flex-direction:row;align-items:center;gap:9px}.checkbox-line input{width:auto;min-height:auto}.inline-input{width:125px;padding:8px 9px;min-height:32px}.filter-inline select{width:200px;min-height:32px;padding:7px}.alert{border-radius:11px;padding:13px 16px;margin-bottom:18px;font-size:12px}.alert.success{background:#eaf8f0;border:1px solid #c4e9d1;color:#21673c}.alert.danger{background:#fff0f0;border:1px solid #f2cbcb;color:#9a2828}.alert p{margin:4px 0}.detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:19px;margin-bottom:20px;border-bottom:1px solid var(--line)}.detail-grid>div{display:flex;flex-direction:column;gap:5px}.detail-grid small{color:#8b9bb0;font-size:11px}.detail-grid strong{font-size:13px}.description-text{padding:14px 16px;background:#f8fbff;border-radius:10px;white-space:pre-wrap;color:#37516b}.assign-area{margin-top:23px;padding-top:14px;border-top:1px solid var(--line)}.assign-row{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:10px;margin-bottom:10px}.upload-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.file-list{margin-top:16px}.file-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px}.task-card{margin-bottom:16px}.two-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.back-link{display:inline-block;font-size:12px;font-weight:600;margin-bottom:20px}.login-page{min-height:100vh;background:#fff;display:grid;grid-template-columns:minmax(450px,52%) 1fr}.login-panel{min-height:100vh;padding:28px clamp(28px,6vw,105px);display:flex;flex-direction:column;justify-content:space-between}.login-brand{display:flex;align-items:center;gap:13px;color:#143759}.login-brand img{width:58px;height:58px;border-radius:12px}.login-brand div{display:flex;flex-direction:column}.login-brand strong{font-size:25px;letter-spacing:.5px}.login-brand span{font-size:11px;color:#70839a}.auth-content{width:100%;max-width:390px;margin:40px auto}.auth-content h1{font-size:36px;letter-spacing:-1px}.auth-content>.muted{line-height:1.9;margin:16px 0 30px}.auth-form label{margin-bottom:19px}.auth-form input{min-height:48px}.auth-form button{margin-top:5px;min-height:47px}.register-hint{text-align:center;color:#798ba1;font-size:11px;margin-top:24px}.register-hint a{font-weight:800}.auth-footer{font-size:10px;color:#a0adba;margin-bottom:0}.login-art{background:linear-gradient(0deg,rgba(4,30,71,.87),rgba(4,52,118,.06)),url('../img/laboratorio-computadoras.jpg') center center/cover;min-height:100vh;display:flex;align-items:end;padding:60px 44px;color:#fff}.login-overlay{max-width:460px}.login-overlay h2{font-size:36px;line-height:1.16;letter-spacing:-1px}.login-overlay p{color:#d6e6f9;line-height:1.8}.login-photo-chip{font-size:10px;letter-spacing:1.5px;border:1px solid #a5c8f3;padding:8px 10px;border-radius:30px;display:inline-flex;margin-bottom:19px}.public-form-page{min-height:100vh;display:grid;place-items:center;padding:30px;background:linear-gradient(155deg,#edf6ff,#f6faff)}.public-form{width:100%;max-width:650px;padding:35px;background:white;box-shadow:0 20px 50px rgba(25,69,112,.08);border:1px solid #dfe9f4;border-radius:17px}.public-logo{width:60px;height:60px;object-fit:contain;margin:12px 0}.public-form h1{font-size:26px}.error-card{max-width:530px}.public-form form{margin-top:23px}@media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,1fr)}.content{padding:28px}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.sidebar{width:64px;flex-basis:64px;padding:15px 7px}.brand{padding:0 0 18px;justify-content:center}.brand span,.aside-label,.nav-links a:not(.brand),.sidebar-user{font-size:0}.brand img{width:34px;height:34px}.nav-links a{font-size:0;justify-content:center;padding:11px 0}.nav-ico{font-size:19px}.sidebar-bottom{justify-content:center;padding:12px 0}.topbar{padding:0 18px;height:60px}.content{padding:20px 15px}.page-heading{align-items:start;flex-direction:column}.form-grid,.two-columns{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.section-title{align-items:start;flex-direction:column}.login-page{display:block}.login-panel{padding:22px;min-height:100vh}.login-art{display:none}.auth-content h1{font-size:31px}.breadcrumbs{max-width:52vw}.heading-badge{display:none}}@media(max-width:420px){.stat-grid{grid-template-columns:1fr}.top-actions{gap:8px}.link-profile{display:none}.assign-row{grid-template-columns:1fr}}
+
+/* SGITEC: accesibilidad, contraste de formularios y paneles más visibles. */
+:root{--blue:#155ca8;--blue2:#104781;--navy:#142f4d;--bg:#eef3f9;--text:#20354a;--muted:#536c86;--line:#b9cbdc;--shadow:0 10px 26px rgba(19,61,101,.075)}
+html{font-size:15.5px}body{line-height:1.58}h1{font-size:29px}h2{font-size:20px}h3{font-size:17px}
+.panel-card{border:2px solid #b7cbe0;box-shadow:0 8px 22px rgba(23,68,110,.075);padding:27px;background:#fff}
+.panel-card>h2,.section-title h2{color:#153b63}
+form label{font-size:13.5px;color:#264b70}
+label input,label select,label textarea,.filter-inline select,.assign-row select,.inline-input{border:1.5px solid #a6bfd9;font-size:14px;min-height:43px;background:#fff}
+label input:focus,label select:focus,label textarea:focus,.filter-inline select:focus{outline:3px solid #cbe4ff;border-color:#337bc1}
+.btn{font-size:13px}.btn-small{font-size:12px}.field-tip{font-size:12px;color:#596f88}
+.muted{color:#536a82}.eyebrow{font-size:11px;color:#195c9f}
+table{font-size:13.5px}table th{font-size:12px;color:#345878;background:#edf3fa}table td{border-bottom:1px solid #d5e1ed}
+.detail-grid{border-bottom:1.5px solid #bdcfe1}.description-text{background:#f0f6fd;border:1px solid #d5e2f0}
+.nav-count,.top-count{display:inline-grid;place-items:center;min-width:23px;height:22px;border-radius:14px;background:#fff2cf;color:#713f00;font-size:11px;font-weight:800;padding:0 6px;margin-left:auto}
+.top-count{background:#dbeafa;color:#155390;margin-left:4px}
+.notice-list{display:flex;flex-direction:column;gap:12px}.notice-item{display:flex;justify-content:space-between;gap:18px;align-items:center;border:1.5px solid #cad8e7;border-radius:12px;padding:18px;background:#fbfdff}
+.notice-item.unread{background:#eef6ff;border-color:#90b6df}.notice-item strong{display:block;margin:9px 0 3px;color:#183e65;font-size:15px}.notice-item p{margin-bottom:6px;color:#3b5672}.notice-item small{color:#637b93}
+.notice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.notice-actions form{margin:0}
+.import-panel{border-left:5px solid #2f72b7}.import-panel .upload-form{margin-top:12px}
+#equiposIncidencia{min-height:145px}#equiposIncidencia option{padding:7px 8px}#equiposIncidencia:disabled{background:#eef2f7;color:#8293a5}
+@media(max-width:760px){.notice-item{flex-direction:column;align-items:start}.notice-actions{width:100%}.panel-card{padding:18px}}
+
+/* Adaptación móvil: menú lateral legible y controles táctiles. */
+.mobile-menu-toggle{display:none;background:#edf4fb;border:1px solid #cbdced;border-radius:9px;font-size:22px;min-width:44px;min-height:44px;color:#123d63;cursor:pointer}
+@media(max-width:760px){
+ .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+ .sidebar{display:none;position:fixed;left:0;top:0;bottom:0;width:min(82vw,290px);height:100dvh;z-index:1000;padding:20px 14px;overflow-y:auto;box-shadow:12px 0 34px #1236}
+ body.menu-open .sidebar{display:flex}
+ .sidebar .brand{justify-content:flex-start;padding:8px 10px 18px}
+ .sidebar .brand span{display:flex;font-size:14px}
+ .sidebar .aside-label{font-size:10px}
+ .sidebar .nav-links a{font-size:13px;justify-content:flex-start;padding:12px 14px}
+ .sidebar .sidebar-user{display:flex;font-size:12px}
+ .main{width:100%;min-width:0}
+ .topbar{gap:8px;padding:0 12px}
+ .breadcrumbs{flex:1;max-width:none;overflow:hidden}
+ .top-actions{gap:6px}
+ .content{padding:16px 12px 35px}
+ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel-card{padding:16px}
+ .form-actions .btn,.notice-actions .btn{min-height:44px}
+ .filter-inline{flex-wrap:wrap;max-width:100%}
+ .filter-inline select{max-width:100%;width:100%}
+ .table-wrap{-webkit-overflow-scrolling:touch}
+}
+@media(max-width:420px){.stat-grid{grid-template-columns:1fr}.page-heading h1{font-size:23px}.notice-actions{display:flex;flex-wrap:wrap}}
+
+/* Selector visible del laboratorio y accesible con teclado. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.filtro-laboratorio select{width:min(100%,340px);min-width:230px;min-height:43px}
+@media(max-width:760px){.filtro-laboratorio,.filtro-laboratorio select{width:100%;min-width:0}.section-title .filtro-laboratorio{align-self:stretch}}
+
+/* SGITEC: atención técnica en dos columnas y fotografía lateral. */
+.atencion-contenido{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);gap:22px;align-items:start;margin-top:16px}
+.atencion-form{min-width:0}.atencion-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:3px;align-items:start}
+.atencion-campos label{min-width:0}.atencion-campos textarea{min-height:110px}
+.atencion-evidencia{background:#f4f8fd;border:1px solid #c8d9e9;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.atencion-evidencia h3{font-size:14px;margin:0}.atencion-evidencia img{width:100%;height:205px;object-fit:contain;background:#e7eef7;border-radius:9px}
+.atencion-evidencia small{overflow-wrap:anywhere;color:#526b84}
+.atencion-evidencia.vacia{min-height:175px;justify-content:center}
+/* Encabezado y galería de adjuntos. */
+.evidencias-cabecera{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:12px}
+.evidencias-cabecera h2{margin:0}.upload-compact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.archivo-selector{margin:0!important}.archivo-selector input{width:min(280px,100%);max-width:100%;font-size:12px}
+.evidencias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:20px}
+.evidencia-item{border:1px solid #cbdbe9;border-radius:11px;overflow:hidden;padding:10px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.evidencia-preview{display:grid;place-items:center;width:100%;height:142px;background:#f2f7fc;border-radius:8px;overflow:hidden}
+.evidencia-preview img{display:block;object-fit:contain;width:100%;height:100%}
+.evidencia-pdf{color:#165c9b;font-weight:800;font-size:25px;text-align:center}.evidencia-pdf small{font-size:12px;font-weight:400}
+.evidencia-nombre{font-size:12px;overflow-wrap:anywhere}.evidencia-acciones{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+@media(max-width:1050px){.atencion-contenido{grid-template-columns:minmax(0,1fr) 210px}}
+@media(max-width:800px){.atencion-contenido{grid-template-columns:1fr}.atencion-evidencia img{height:200px}}
+@media(max-width:580px){.atencion-campos{grid-template-columns:1fr}.evidencias-cabecera{align-items:stretch}.upload-compact{width:100%}.archivo-selector,.archivo-selector input{width:100%}.evidencias-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* SGITEC - Prioridades con significado visual, sin depender solo del color */
+.prioridad-pill{font-weight:800;border:1px solid transparent}
+.prioridad-baja{color:#17653b;background:#e6f7ec;border-color:#b7e6c6}
+.prioridad-media{color:#865700;background:#fff3cf;border-color:#efd68f}
+.prioridad-alta{color:#9a4600;background:#ffead8;border-color:#f2bd8d}
+.prioridad-critica{color:#9d2025;background:#ffe4e6;border-color:#eda6ab}
+.prioridad-urgente{color:#6627a1;background:#f0e5fc;border-color:#ceb5eb}
+.estado-inactivo{background:#fde9eb;color:#9c2630;border:1px solid #eeb6bd}
+.estado-activo{background:#e6f4ec;color:#246b42}
+/* Importación masiva compacta en el encabezado de equipos */
+.import-popover{position:relative;align-self:flex-start;z-index:6}
+.import-popover>summary{list-style:none;cursor:pointer;user-select:none;white-space:nowrap}
+.import-popover>summary::-webkit-details-marker{display:none}
+.import-popover>summary:before{content:'⇧';margin-right:7px;font-size:14px}
+.import-popover[open]>summary{background:#e5f1ff}
+.import-popover-body{position:absolute;right:0;top:calc(100% + 10px);width:min(450px,calc(100vw - 35px));padding:18px 20px;background:white;border:2px solid #b7cbe0;border-radius:14px;box-shadow:0 18px 36px rgba(16,47,77,.17)}
+.import-popover-body h2{font-size:17px;margin-bottom:6px}
+.import-popover-body .upload-form{margin:13px 0}
+.import-popover-body input[type=file]{max-width:100%;font-size:12px}
+@media(max-width:760px){.import-popover{width:auto}.import-popover-body{right:auto;left:0;width:min(450px,calc(100vw - 100px))}}
+
+/* SGITEC: flujo de atención compacto y formulario de registro ordenado */
+.reporte-registro-grid .reporte-descripcion,.reporte-registro-grid .reporte-equipos{grid-column:1/-1}
+.reporte-registro-grid .reporte-descripcion textarea{min-height:100px}
+.reporte-registro-grid .reporte-equipos select{min-height:125px}
+.tarea-resumen{padding:22px 26px}
+.tarea-resumen-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:24px}
+.tarea-identificadores{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tarea-resumen-texto{min-width:0}.tarea-resumen-texto h2{font-size:18px;margin-bottom:8px}
+.tarea-descripcion{margin-bottom:20px;overflow-wrap:anywhere}
+.tarea-resumen-imagen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:145px;background:#f2f7fd;border:1px solid #cbdced;border-radius:12px;padding:12px;gap:8px}
+.tarea-resumen-imagen a{display:block;width:100%}.tarea-resumen-imagen img{width:100%;height:160px;object-fit:contain;border-radius:8px}
+.tarea-resumen-imagen small,.tarea-resumen-imagen span{color:#54708a;font-size:11px;text-align:center}
+@media(max-width:760px){.tarea-resumen-cuerpo{grid-template-columns:1fr}.tarea-resumen-imagen img{height:170px}.reporte-registro-grid{grid-template-columns:1fr}}
+
+/* SGITEC: atención por equipo y resumen de reportante */
+.tarea-meta{display:flex;gap:8px 22px;flex-wrap:wrap;color:#45647e;font-size:12px;margin:8px 0 11px}
+.tarea-meta b{color:#173f69}
+.atencion-panel-superior{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:stretch}
+.atencion-panel-superior>.panel-card{min-width:0;margin-bottom:18px}
+.atencion-panel-superior .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.atencion-panel-superior .evidencias-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
+.atencion-panel-superior .evidencia-preview{min-height:108px}
+.tabla-atencion-equipos td small{display:block;color:#6a8094;margin-top:3px}
+.checkbox-table{margin:0;flex-direction:row;align-items:center;gap:8px;white-space:normal}
+.checkbox-table input{width:18px;min-height:18px;height:18px;flex:none}
+@media(max-width:960px){.atencion-panel-superior{grid-template-columns:1fr}}
+@media(max-width:600px){.tarea-meta{flex-direction:column;gap:3px}.atencion-panel-superior .detail-grid{grid-template-columns:1fr}}
+
+/* Pantalla de detalle técnico: tarjetas en secuencia vertical. */
+.atencion-panel-vertical{display:block;width:100%}
+.atencion-panel-vertical>.panel-card{width:100%;margin-bottom:18px}
+.atencion-panel-vertical .detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){.atencion-panel-vertical .detail-grid{grid-template-columns:1fr}}
+
+/* Atención de incidencias: dos filas con tarjetas equilibradas (SGITEC) */
+.atencion-detalle-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);grid-template-areas:"reporte evidencias" "equipos formulario";gap:18px;align-items:start}
+.atencion-detalle-layout>.panel-card{margin:0;min-width:0}
+.atencion-detalle-layout .area-reporte{grid-area:reporte}
+.atencion-detalle-layout .area-evidencias{grid-area:evidencias}
+.atencion-detalle-layout .area-equipos{grid-area:equipos}
+.atencion-detalle-layout .area-formulario{grid-area:formulario}
+.atencion-detalle-layout .area-reporte .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.atencion-detalle-layout .area-equipos .table-wrap{overflow-x:auto}
+.atencion-detalle-layout .tabla-atencion-equipos{width:100%;table-layout:auto}
+.atencion-detalle-layout .tabla-atencion-equipos th,.atencion-detalle-layout .tabla-atencion-equipos td{padding:10px 7px;white-space:normal}
+.atencion-detalle-layout .tabla-atencion-equipos th:nth-child(2),.atencion-detalle-layout .tabla-atencion-equipos td:nth-child(2){white-space:nowrap}
+.atencion-detalle-layout .tabla-atencion-equipos td:last-child{min-width:85px}
+.atencion-detalle-layout .checkbox-table{margin:0;display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:wrap}
+.atencion-detalle-layout .checkbox-table input{width:16px;height:16px;flex:0 0 16px}
+.atencion-detalle-layout .evidencias-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
+.atencion-detalle-layout .atencion-campos{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.atencion-detalle-layout .atencion-campos textarea{min-height:95px}
+@media(max-width:1150px){.atencion-detalle-layout{grid-template-columns:1fr;grid-template-areas:"reporte" "evidencias" "equipos" "formulario"}}
+@media(max-width:600px){.atencion-detalle-layout .area-reporte .detail-grid,.atencion-detalle-layout .atencion-campos{grid-template-columns:1fr}}
+
+/* Botón de importación completa alineado al encabezado del formulario */
+.registro-lab-title{align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.registro-lab-title h2{margin-bottom:0}
+.registro-lab-title .import-popover{margin-left:auto}
+@media(max-width:760px){.registro-lab-title{flex-direction:row;align-items:center}.registro-lab-title .import-popover-body{right:0;left:auto;width:min(450px,calc(100vw - 50px))}}
+/* SGITEC: presentación desacoplada de los servicios REST. */
+[hidden]{display:none!important}.sidebar .nav-links button{background:transparent;color:#c6d8e8;border:none;border-radius:10px;padding:11px 13px;text-align:left;font:inherit;cursor:pointer;display:flex;gap:12px;align-items:center}.sidebar .nav-links button:hover,.sidebar .nav-links button.active{background:#16416e;color:#fff}.brand-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#1268c5;color:white;font-weight:800;font-size:20px;flex-shrink:0}.login-art{background:linear-gradient(140deg,#0b294e,#0f579b);position:relative;overflow:hidden;align-items:center;justify-content:center}.login-art:before{content:'';position:absolute;inset:12% 10%;border:1px solid #ffffff30;border-radius:40px;transform:rotate(-10deg)}.login-art .login-overlay{position:relative}.login-brand .brand-symbol{width:56px;height:56px;font-size:27px}.login-overlay h2{font-size:40px}.login-overlay p{font-size:15px}.button-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.section-title{flex-wrap:wrap}.form-grid label.full{grid-column:1/-1}form label input[type=checkbox]{width:auto;min-height:auto;align-self:flex-start}label select[multiple]{min-height:135px}.field-note{font-size:12px;color:#5c7288;margin-bottom:14px}.page-heading{align-items:start}.data-text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:450px}.data-pill{display:inline-block;border-radius:20px;background:#e5effb;color:#205b91;font-size:11px;font-weight:700;padding:5px 9px;white-space:nowrap}.data-pill.danger{background:#fce9e9;color:#a12b2b}.data-pill.good{background:#e4f4e9;color:#246a40}.data-pill.warn{background:#fff3d5;color:#845a00}.status-msg{position:fixed;top:14px;right:20px;z-index:1500;max-width:min(520px,90vw);box-shadow:0 5px 24px #10263f26}.loading{padding:24px;text-align:center;color:#637b91}.dialog{border:1px solid #c6d8e8;border-radius:15px;padding:0;width:min(780px,94vw);max-height:90vh;background:white;color:var(--text);box-shadow:0 20px 90px #172d4e55}.dialog::backdrop{background:#0b234875}.dialog-inner{padding:25px}.dialog-inner h2{margin-right:40px}.dialog-close{position:absolute;right:15px;top:15px;background:#eef4fa;border:0;border-radius:8px;width:32px;height:32px;font-size:20px;color:#204d77;cursor:pointer}.bar-row{display:grid;grid-template-columns:130px 1fr 45px;gap:10px;align-items:center;margin:12px 0}.bar-track{height:10px;background:#e9eff7;border-radius:7px;overflow:hidden}.bar-track span{display:block;height:100%;background:#216cbd;border-radius:7px}.inline-filter{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:16px}.inline-filter label{min-width:145px;flex:1;margin-bottom:0}.inline-filter button{margin-bottom:1px}.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}.summary-cell{background:#f5f8fc;border:1px solid #e1ebf5;border-radius:10px;padding:14px;min-width:0}.summary-cell small{color:#70839a;display:block}.summary-cell strong{overflow-wrap:anywhere}.ticket-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.nav-links{overflow:auto}.table-wrap td{max-width:480px;overflow-wrap:anywhere}.table-wrap td.action-cell{min-width:140px}button:disabled{cursor:wait;opacity:.6}code{font-family:Consolas,monospace}.role-caption{text-transform:uppercase;font-size:11px;font-weight:700;color:#6583a2}.no-ia{background:#f4f7fc;color:#526c86;border:1px solid #d4e2f0;border-radius:9px;padding:12px;margin:10px 0 18px}.label-error{color:#a12b2b}.file-list{margin-top:0}.btn-link{font-weight:700;background:none;border:none;color:#1260b2;cursor:pointer}.panel-card pre{white-space:pre-wrap;overflow-wrap:anywhere}.nav-links button span:first-child{font-size:17px;width:18px;text-align:center}.topbar .btn{min-height:32px}.mini-form{margin-top:14px}.footer-note{font-size:11px;color:#70839a}.sidebar-bottom{min-height:70px}@media(max-width:760px){.dialog-inner{padding:18px}.inline-filter{display:grid;grid-template-columns:1fr}.bar-row{grid-template-columns:95px 1fr 32px}.sidebar .nav-links button{font-size:14px}.topbar .breadcrumbs{font-size:11px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.login-panel{padding:22px}.login-art{display:none}.login-page{display:block}.login-brand strong{font-size:23px}}
+body.app-shell>#root{display:flex;flex:1;min-width:0;width:100%}body:not(.app-shell)>#root{width:100%;min-height:100vh}@media(max-width:760px){body.app-shell>#root{display:block}}
+
+.filtros-incidencias{display:flex;align-items:end;gap:10px}.filtros-incidencias .form-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:1;margin:0}.filtros-incidencias .form-actions{margin:0;flex:none}.filtros-incidencias label{margin:0;min-width:0}.filtros-incidencias input,.filtros-incidencias select{width:100%;min-width:0}@media(max-width:900px){.filtros-incidencias{flex-wrap:wrap}.filtros-incidencias .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}}
+
+/* Vistas de soporte y legibilidad. */
+body.app-shell{font-size:15px;color:#153552}
+.sidebar .nav-links button{font-size:15px;color:#e5effa;font-weight:500}
+.sidebar .nav-links button.active{color:#fff;font-weight:700}
+.app-shell .muted,.app-shell .field-note,.app-shell .empty{color:#425e78;font-size:14px}
+.app-shell .summary-cell small{font-size:13px;color:#405c76;margin-bottom:5px}
+.app-shell .summary-cell strong{font-size:15px;color:#123450}
+.app-shell .table-wrap td{font-size:14px;color:#193b59}
+.app-shell .table-wrap th{font-size:12px;color:#254b70}
+.app-shell label,.app-shell input,.app-shell select,.app-shell textarea{font-size:14px}
+.app-shell .btn{font-size:13px}
+.app-shell .data-pill{font-size:12px}
+.app-shell .page-heading{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.view-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:65%}
+.support-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px;align-items:start}
+.support-pair>.panel-card{min-width:0;margin:0}
+.support-pair .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.support-pair .table-wrap{overflow-x:auto}
+.support-pair .table-wrap td.action-cell{min-width:95px}
+@media(max-width:900px){.support-pair{grid-template-columns:1fr}.view-actions{max-width:100%;justify-content:flex-start}}
+
+/* Asistente de diagnóstico junto al formulario de registro. */
+.ia-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.ia-layout>.panel-card{min-width:0;margin:0}.ia-result{margin-top:18px;border-top:1px solid #d4e2f0;padding-top:16px;overflow-wrap:anywhere;color:#193b59;font-size:14px;line-height:1.6}.ia-source{font-weight:700;color:#1260b2;margin-bottom:12px}.ia-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ia-summary>div{background:#f2f6fb;border:1px solid #dbe7f2;padding:10px;border-radius:8px}.ia-summary small{display:block;color:#405c76;margin-bottom:5px}.ia-result h3{font-size:15px;margin:18px 0 8px}.ia-result ul,.ia-result ol{padding-left:22px;margin:8px 0 16px}.ia-result li{margin-bottom:6px}.ia-advice{padding:12px;border-radius:8px;border:1px solid #c5d8ed;background:#eef4fb}.ia-advice.simple{background:#eaf6ee;border-color:#b7dfc4;color:#245d39}.ia-advice.technical{background:#fff5e1;border-color:#ead3a2;color:#795000}.ia-advice p{margin:5px 0 0}.ia-wait{color:#1260b2;font-weight:600}@media(max-width:1050px){.ia-layout{grid-template-columns:1fr}}@media(max-width:600px){.ia-summary{grid-template-columns:1fr}}
+
+/* Identidad visual por empresa; los estados conservan sus colores semánticos. */
+body.app-shell{--empresa-color:#1268c5;--empresa-oscuro:color-mix(in srgb,var(--empresa-color) 35%,#07192d);--empresa-acento:color-mix(in srgb,var(--empresa-color) 45%,#000);background:color-mix(in srgb,var(--empresa-color) 7%,#fff)}
+body.app-shell .sidebar{background:var(--empresa-oscuro)}
+body.app-shell .sidebar .nav-links button:hover,body.app-shell .sidebar .nav-links button.active{background:color-mix(in srgb,var(--empresa-oscuro) 75%,#fff);color:#fff}
+body.app-shell .brand-symbol,body.app-shell .btn-primary{background:var(--empresa-acento);color:#fff}
+body.app-shell .btn-primary:hover{background:var(--empresa-oscuro)}
+body.app-shell .btn-outline,body.app-shell .eyebrow{color:var(--empresa-acento)}
+body.app-shell .content{background:color-mix(in srgb,var(--empresa-color) 7%,#fff)}
+.empresa-logo{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:9px;padding:3px;flex-shrink:0}
+.sidebar .brand span{min-width:0;overflow-wrap:anywhere}.sidebar .brand b{font-size:15px}
+.apariencia-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.apariencia-grid input[type=color]{width:100%;height:54px;padding:5px;cursor:pointer}
+.apariencia-preview{display:grid;grid-template-columns:minmax(100px,38%) 1fr;min-height:240px;border:1px solid #cbd8e5;border-radius:12px;overflow:hidden;margin-bottom:15px}
+.apariencia-preview-side{background:color-mix(in srgb,var(--empresa-color) 35%,#07192d);color:#fff;display:flex;flex-direction:column;gap:14px;padding:15px;overflow-wrap:anywhere;font-size:12px}
+.apariencia-preview-main{background:color-mix(in srgb,var(--empresa-color) 7%,#fff);padding:16px;min-width:0}
+.apariencia-preview-button,.apariencia-preview .brand-symbol{background:color-mix(in srgb,var(--empresa-color) 45%,#000)!important;color:white;padding:9px;border-radius:8px;display:inline-block;font-size:12px}
+@media(max-width:900px){.apariencia-grid{grid-template-columns:1fr}}

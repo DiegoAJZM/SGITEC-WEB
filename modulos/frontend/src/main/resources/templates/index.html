@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SGITEC WEB | Soporte técnico empresarial</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+  <div id="root"></div>
+  <div id="mensaje" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialogo" class="dialog"></dialog>
+  <noscript><div class="public-form">Habilita JavaScript para utilizar SGITEC WEB.</div></noscript>
+  <script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>
