@@ -79,7 +79,7 @@ public class IdentidadService implements IdentidadUseCase {
     public Object guardarApariencia(Sesion s, Map<String, Object> d) {
         s.exigir("ADMIN_EMPRESARIAL");
         long empresa = s.empresa();
-        String color = req(d, "color");
+        String color = req(d, "color").toUpperCase(Locale.ROOT);
         if (!color.matches("#[0-9a-fA-F]{6}")) throw Problema.invalido("Color hexadecimal inválido");
         String logo = opt(d, "logo");
         if (logo != null) logo = validarLogo(logo);
