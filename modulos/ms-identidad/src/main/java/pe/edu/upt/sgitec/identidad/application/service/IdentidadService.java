@@ -156,6 +156,7 @@ public class IdentidadService implements IdentidadUseCase {
     
     private String validarCorreo(Map<String, Object> d, String campo) {
         String correo = req(d, campo).toLowerCase(Locale.ROOT);
+        if (correo.length() > 130) throw Problema.invalido("Correo demasiado largo: " + campo);
         if (!correo.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) throw Problema.invalido("Correo inválido: " + campo);
         return correo;
     }
