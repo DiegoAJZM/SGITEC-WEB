@@ -38,7 +38,10 @@ public class JwtGateway {
             var h = json.readTree(Base64.getUrlDecoder().decode(p[0]));
             var c = json.readTree(Base64.getUrlDecoder().decode(p[1]));
             if (!h.path("alg").asText().equals("HS256") || !c.path("iss").asText().equals("sgitec-identidad") || c.path("exp").asLong() <= Instant.now().getEpochSecond()) throw new Exception();
-            return Map.of("usuario", Long.parseLong(c.path("sub").asText()), "jti", c.path("jti").asText());
+            long usuario = Long.parseLong(c.path("sub").asText());
+            String jti = c.path("jti").asText();
+            if (usuario <= 0 || jti.isBlank()) throw new IllegalArgumentException();
+            return Map.of("usuario", usuario, "jti", jti);
         } catch (Exception e) {
             throw new IllegalArgumentException("Sesión inválida o expirada");
         }
