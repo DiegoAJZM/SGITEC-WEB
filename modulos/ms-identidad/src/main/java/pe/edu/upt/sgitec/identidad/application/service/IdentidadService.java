@@ -154,17 +154,21 @@ public class IdentidadService implements IdentidadUseCase {
         return m("mensaje", "Sesión cerrada");
     }
     
+    private String validarCorreo(Map<String, Object> d, String campo) {
+        String correo = req(d, campo).toLowerCase(Locale.ROOT);
+        if (!correo.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) throw Problema.invalido("Correo inválido: " + campo);
+        return correo;
+    }
+
     private long crearUsuario(Map<String, Object> d) {
-        String correo = req(d, "correo").toLowerCase(Locale.ROOT);
-        if (!correo.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) throw Problema.invalido("Correo inválido");
+        String correo = validarCorreo(d, "correo");
         return db.insertar("usuario.crear", m("nombre", req(d, "nombre"), "apellido", req(d, "apellido"), "login", req(d, "usuario").toLowerCase(Locale.ROOT), "correo", correo, "hash", encoder.encode(clave(d, "clave")), "documento", opt(d, "documento")));
     }
     
     public Object solicitar(Map<String, Object> d) {
         String ruc = req(d, "ruc");
         if (!ruc.matches("[0-9]{11}")) throw Problema.invalido("RUC de 11 dígitos requerido");
-        String correoEmpresa = req(d, "correoEmpresa").toLowerCase(Locale.ROOT);
-        if (!correoEmpresa.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) throw Problema.invalido("Correo empresarial inválido");
+        String correoEmpresa = validarCorreo(d, "correoEmpresa");
         long e = db.insertar("empresa.crear", m("ruc", ruc, "nombre", req(d, "razonSocial"), "correo", correoEmpresa, "tipo", opcion(d, "tipoEmpresa", "EDUCACION", "COMERCIO", "INDUSTRIA", "SERVICIOS", "SALUD", "TECNOLOGIA", "SECTOR_PUBLICO", "OTRO")));
         long u = crearUsuario(d);
         db.insertar("afiliacion.crear", m("empresa", e, "usuario", u, "rol", "ADMIN_EMPRESARIAL", "estado", "PENDIENTE"));
