@@ -22,7 +22,7 @@ public class Rutas {
                 .route("inventario", (r)->r.path("/api/inventario/**").filters((f)->f.removeRequestHeader("X-Internal-Secret")).uri(inventario))
                 .route("incidencias", (r)->r.path("/api/incidencias", "/api/incidencias/**").filters((f)->f.removeRequestHeader("X-Internal-Secret")).uri(incidencias))
                 .route("atenciones", (r)->r.path("/api/atenciones/**").filters((f)->f.removeRequestHeader("X-Internal-Secret")).uri(atenciones))
-                .route("ia", (r)->r.path("/api/ia/estado").uri(ia))
+                .route("ia", (r)->r.path("/api/ia/estado").filters(f -> f.removeRequestHeader("X-Internal-Secret")).uri(ia))
                 .route("web", (r)->r.path("/", "/css/**", "/js/**", "/img/**", "/favicon.ico").uri(frontend))
                 .build();
     }
