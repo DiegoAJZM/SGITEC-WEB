@@ -94,6 +94,7 @@ public class IdentidadService implements IdentidadUseCase {
             if (!logo.startsWith(prefijo) || logo.length() > 1500000) throw new IllegalArgumentException();
             byte[] bytes = Base64.getDecoder().decode(logo.substring(prefijo.length()));
             try (var entrada = javax.imageio.ImageIO.createImageInputStream(new java.io.ByteArrayInputStream(bytes))) {
+                if (entrada == null) throw new IllegalArgumentException();
                 var lectores = javax.imageio.ImageIO.getImageReaders(entrada);
                 if (!lectores.hasNext()) throw new IllegalArgumentException();
                 var lector = lectores.next();
